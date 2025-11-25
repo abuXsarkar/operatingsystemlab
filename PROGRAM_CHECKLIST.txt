@@ -1,0 +1,51 @@
+OS LAB EXAM - PROGRAM CHECKLIST
+═══════════════════════════════════════════════════════════
+
+SHELL SCRIPTS (1-33):
+□ 1.  Sum of three numbers
+□ 2.  Multiplication of three numbers
+□ 3.  Odd or even check
+□ 4.  Print 7 to 3 (while loop)
+□ 5.  Print 1 to 30
+□ 6.  Greatest of 3 numbers
+□ 7.  Sum 1 to 20
+□ 8.  Multiplication table
+□ 9.  Find file path
+□ 10. Broadcast message
+□ 11. Copy newer files
+□ 12. Compare and copy identical files
+□ 13. Delete zero-sized files
+□ 14. Files with multiple links
+□ 15. Display executable files
+□ 16. Date/time with greeting
+□ 17. Files in descending order
+□ 19. GCD of two numbers
+□ 20. String length
+□ 21. Grading system (4 subjects)
+□ 22. Power calculation
+□ 23. Pascal triangle
+□ 24. Fibonacci series
+□ 25. Leap year check
+□ 26. Longest array element
+□ 27. Total & average (5 subjects)
+□ 28. Reverse Pascal triangle
+□ 29. Reverse array (8 inputs)
+□ 30. Sum of 4 array inputs
+□ 31. Sum of array
+□ 32. Reverse array elements
+□ 33. Copy array
+
+C/C++ PROGRAMS (34-40):
+□ 34. FCFS Scheduling (C++)
+□ 35. Priority Scheduling (C++)
+□ 36. Multilevel Queue Scheduling (C++)
+□ 37. Multithread with Global/Static (C)
+□ 38. FIFO Page Replacement (C)
+□ 39. Round Robin Scheduling (C++)
+□ 40. Shortest Job First - SJF (C)
+
+REMEMBER:
+✓ chmod +x for shell scripts
+✓ gcc -pthread for threading programs
+✓ Test before submitting
+✓ Check for compilation errors

@@ -1,0 +1,61 @@
+═══════════════════════════════════════════════════════════
+  OS LAB EXAM - QUICK START GUIDE
+═══════════════════════════════════════════════════════════
+
+✅ READY TO USE - Just open index.html in your browser!
+
+📦 WHAT'S INCLUDED:
+   • 41 slides total (1 instruction page + 40 programs)
+   • All Shell scripts verified and tested
+   • All C/C++ programs verified and tested
+   • One-click copy functionality
+   • Search feature to find questions quickly
+
+🚀 QUICK ACCESS:
+   1. Double-click index.html to open in browser
+   2. Use Next/Previous buttons or Arrow keys
+   3. Click "Copy Code" button to copy any program
+   4. Paste directly into your exam terminal
+
+⚡ ESSENTIAL COMMANDS (on first slide):
+
+   Shell Scripts:
+   chmod +x script.sh
+   ./script.sh
+
+   C Programs:
+   gcc program.c -o program
+   ./program
+
+   C++ Programs:
+   g++ program.cpp -o program
+   ./program
+
+   Threading (C):
+   gcc -pthread thread.c -o thread
+   ./thread
+
+🔍 SEARCH TIPS:
+   • Type "array" to find all array programs
+   • Type "scheduling" for OS algorithms
+   • Type "FCFS", "SJF", "Round Robin", etc.
+
+⌨️ KEYBOARD SHORTCUTS:
+   • Left Arrow  = Previous question
+   • Right Arrow = Next question
+
+📱 WORKS ON:
+   • Any modern web browser
+   • Desktop, laptop, tablet
+   • No internet required (fully offline)
+
+💡 EXAM TIPS:
+   1. Review the instruction page first
+   2. Test each program before submitting
+   3. Use copy button to avoid typos
+   4. Remember to chmod +x for shell scripts
+   5. Use -pthread flag for threading programs
+
+═══════════════════════════════════════════════════════════
+Good luck with your exam! 🎓
+═══════════════════════════════════════════════════════════

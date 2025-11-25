@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Lab Exam - 40 Programs</title>
+<style>
+:root {
+--bg-color: #1e1e2e;
+--card-bg: #282a36;
+--text-color: #f8f8f2;
+--accent: #bd93f9;
+--button-bg: #44475a;
+--code-bg: #15151a;
+--success: #50fa7b;
+}
+* {
+box-sizing: border-box;
+}
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: var(--bg-color);
+color: var(--text-color);
+margin: 0;
+padding: 20px;
+line-height: 1.6;
+}
+.container {
+max-width: 900px;
+margin: 0 auto;
+background-color: var(--card-bg);
+padding: 30px;
+border-radius: 12px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+h1 {
+color: var(--accent);
+text-align: center;
+margin-bottom: 30px;
+}
+h2 {
+color: var(--accent);
+border-bottom: 2px solid var(--button-bg);
+padding-bottom: 10px;
+margin-top: 30px;
+}
+.controls {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+gap: 10px;
+flex-wrap: wrap;
+}
+button {
+background-color: var(--button-bg);
+color: white;
+border: none;
+padding: 10px 20px;
+border-radius: 6px;
+cursor: pointer;
+font-weight: bold;
+transition: all 0.2s;
+}
+button:hover {
+background-color: var(--accent);
+color: #282a36;
+transform: translateY(-2px);
+}
+button:disabled {
+opacity: 0.5;
+cursor: not-allowed;
+transform: none;
+}
+.search-box {
+flex: 1;
+min-width: 200px;
+}
+.search-box input {
+width: 100%;
+padding: 10px;
+border-radius: 6px;
+border: 1px solid var(--button-bg);
+background-color: var(--code-bg);
+color: var(--text-color);
+font-size: 14px;
+}
+.code-box {
+position: relative;
+background-color: var(--code-bg);
+border-radius: 8px;
+overflow: hidden;
+border: 1px solid #444;
+margin-top: 15px;
+}
+pre {
+margin: 0;
+padding: 20px;
+padding-top: 50px;
+overflow-x: auto;
+color: var(--success);
+font-size: 13px;
+line-height: 1.5;
+font-family: 'Consolas', 'Monaco', monospace;
+}
+.copy-btn {
+position: absolute;
+top: 10px;
+right: 10px;
+background-color: rgba(255,255,255,0.1);
+font-size: 12px;
+padding: 8px 15px;
+z-index: 10;
+}
+.question-text {
+font-size: 1.05rem;
+margin-bottom: 15px;
+color: #f1fa8c;
+}
+.counter {
+text-align: center;
+font-size: 1.1rem;
+color: var(--accent);
+margin-bottom: 15px;
+font-weight: bold;
+}
+.instruction-section {
+background-color: var(--code-bg);
+padding: 20px;
+border-radius: 8px;
+margin-bottom: 20px;
+border-left: 4px solid var(--accent);
+}
+.instruction-section h3 {
+color: var(--accent);
+margin-top: 0;
+}
+.instruction-section code {
+background-color: var(--button-bg);
+padding: 2px 6px;
+border-radius: 3px;
+font-family: 'Consolas', monospace;
+}
+.cmd-list {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 10px;
+margin-top: 10px;
+}
+.cmd-item {
+background-color: var(--button-bg);
+padding: 8px 12px;
+border-radius: 4px;
+font-family: 'Consolas', monospace;
+font-size: 13px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🖥️ Operating System Lab Exam - 40 Programs</h1>
+<div class="controls">
+<button id="prevBtn" onclick="changeSlide(-1)">⬅️ Previous</button>
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search questions..." onkeyup="searchQuestions()">
+</div>
+<button id="nextBtn" onclick="changeSlide(1)">Next ➡️</button>
+</div>
+<div class="counter" id="counter">Question 0 of 41</div>
+<h2 id="qTitle">Question Title</h2>
+<div class="question-text" id="qText">Question description</div>
+<div id="contentArea"></div>
+</div>
+<script>
+const questions = [
+{
+title: "📋 Instructions & Quick Reference",
+text: "Essential commands for your OS lab exam",
+isInstruction: true,
+content: `
+<div class="instruction-section">
+<h3>🔧 Shell Script Commands</h3>
+<div class="cmd-list">
+<div class="cmd-item">chmod +x script.sh</div>
+<div class="cmd-item">./script.sh</div>
+<div class="cmd-item">bash script.sh</div>
+<div class="cmd-item">sh script.sh</div>
+</div>
+</div>
+<div class="instruction-section">
+<h3>⚙️ C/C++ Compilation & Execution</h3>
+<div class="cmd-list">
+<div class="cmd-item">gcc program.c -o program</div>
+<div class="cmd-item">./program</div>
+<div class="cmd-item">g++ program.cpp -o program</div>
+<div class="cmd-item">gcc -pthread thread.c -o thread</div>
+</div>
+</div>
+<div class="instruction-section">
+<h3>📝 Quick Tips</h3>
+<ul>
+<li>All shell scripts start with <code>#!/bin/bash</code></li>
+<li>Make scripts executable: <code>chmod +x filename.sh</code></li>
+<li>For threading programs: compile with <code>-pthread</code> flag</li>
+<li>Test each program before submitting</li>
+<li>Use the Copy button to avoid typos</li>
+</ul>
+</div>
+`
+},
+{
+title: "1. Sum of Three Numbers",
+text: "Shell program to print the sum of three numbers",
+code: `#!/bin/bash
+echo "Enter three numbers separated by space:"
+read a b c
+sum=$((a + b + c))
+echo "The sum is: $sum"`
+},
+{
+title: "2. Multiplication of Three Numbers",
+text: "Shell program to print the multiplication of three numbers",
+code: `#!/bin/bash
+echo "Enter three numbers:"
+read a b c
+prod=$((a * b * c))
+echo "The multiplication result is: $prod"`
+},
+{
+title: "3. Odd or Even Number",
+text: "Shell program to check if a number is odd or even",
+code: `#!/bin/bash
+echo "Enter a number:"
+read n
+if [ $((n % 2)) -eq 0 ]; then
+    echo "$n is Even"
+else
+    echo "$n is Odd"
+fi`
+},
+{
+title: "4. Print Numbers 7 to 3 (While Loop)",
+text: "Shell program to print numbers from 7 down to 3 using while loop",
+code: `#!/bin/bash
+i=7
+while [ $i -ge 3 ]
+do
+    echo $i
+    ((i--))
+done`
+},
+{
+title: "5. Print Numbers 1 to 30",
+text: "Shell program to print numbers from 1 to 30",
+code: `#!/bin/bash
+for i in {1..30}
+do
+    echo -n "$i "
+done
+echo ""`
+},
+{
+title: "6. Greatest of 3 Numbers",
+text: "Shell program to find the greatest of 3 numbers",
+code: `#!/bin/bash
+echo "Enter three numbers:"
+read a b c
+if [ $a -ge $b ] && [ $a -ge $c ]; then
+    echo "$a is the greatest."
+elif [ $b -ge $a ] && [ $b -ge $c ]; then
+    echo "$b is the greatest."
+else
+    echo "$c is the greatest."
+fi`
+},
+{
+title: "7. Sum of Numbers 1 to 20",
+text: "Shell program to find the sum of all numbers from 1 to 20",
+code: `#!/bin/bash
+sum=0
+for ((i=1; i<=20; i++))
+do
+    sum=$((sum + i))
+done
+echo "Sum of numbers from 1 to 20 is: $sum"`
+},
+{
+title: "8. Multiplication Table",
+text: "Shell program to print the multiplication table of input term",
+code: `#!/bin/bash
+echo "Enter a number to print its table:"
+read n
+for ((i=1; i<=10; i++))
+do
+    echo "$n x $i = $((n * i))"
+done`
+},
+{
+title: "9. Find Complete Path of File",
+text: "Find complete path of any file",
+code: `#!/bin/bash
+echo "Enter filename:"
+read filename
+readlink -f "$filename"`
+},
+{
+title: "10. Broadcast Message to Users",
+text: "Broadcast a message to users (requires sudo)",
+code: `# This command requires root/sudo privileges
+echo "Server is going down for maintenance" | wall`
+},
+{
+title: "11. Copy Newer Files",
+text: "Copy newer files from directories",
+code: `# Copies files from source to dest only if source is newer
+cp -u source_dir/* destination_dir/`
+},
+{
+title: "12. Compare and Copy Identical Files",
+text: "Compare identically named files and copy if same",
+code: `#!/bin/bash
+file1="dir1/myfile.txt"
+file2="dir2/myfile.txt"
+if cmp -s "$file1" "$file2"; then
+    echo "Files are identical. Copying..."
+    cp "$file1" "backup_dir/"
+else
+    echo "Files are different."
+fi`
+},
+{
+title: "13. Delete Zero-Sized Files",
+text: "Delete zero-sized files recursively",
+code: `# Caution: This deletes files immediately
+find . -type f -size 0 -delete`
+},
+{
+title: "14. Display Files with Multiple Links",
+text: "Display files with multiple hard links (links > 1)",
+code: `find . -type f -links +1`
+},
+{
+title: "15. Display All Executable Files",
+text: "Display all executable files",
+code: `find . -type f -executable`
+},
+{
+title: "16. Date, Time with Greeting",
+text: "Display date, time with a greeting message",
+code: `#!/bin/bash
+h=$(date +"%H")
+now=$(date)
+echo "Current Date and Time: $now"
+if [ $h -lt 12 ]; then
+    echo "Good Morning!"
+elif [ $h -lt 18 ]; then
+    echo "Good Afternoon!"
+else
+    echo "Good Evening!"
+fi`
+},
+{
+title: "17. Files Sorted in Descending Order",
+text: "Display files sorted by descending order",
+code: `# Sorts by name in reverse (descending) order
+ls -r`
+},
+{
+title: "19. GCD of Two Numbers",
+text: "Shell program to print the GCD of two terms",
+code: `#!/bin/bash
+echo "Enter two numbers:"
+read a b
+while [ $b -ne 0 ]
+do
+    rem=$((a % b))
+    a=$b
+    b=$rem
+done
+echo "GCD is: $a"`
+},
+{
+title: "20. Length of String",
+text: "Shell program to print the length of the input string",
+code: `#!/bin/bash
+echo "Enter a string:"
+read str
+len=\${#str}
+echo "Length of string is: $len"`
+},
+{
+title: "21. Grading System",
+text: "Shell program to print grade after inputting marks of 4 subjects",
+code: `#!/bin/bash
+echo "Enter marks for 4 subjects:"
+read m1 m2 m3 m4
+total=$((m1 + m2 + m3 + m4))
+avg=$((total / 4))
+echo "Average: $avg"
+if [ $avg -gt 90 ]; then
+    echo "Grade: A"
+elif [ $avg -gt 80 ]; then
+    echo "Grade: B"
+elif [ $avg -gt 70 ]; then
+    echo "Grade: C"
+elif [ $avg -gt 60 ]; then
+    echo "Grade: D"
+else
+    echo "Grade: F"
+fi`
+},
+{
+title: "22. Power Calculation",
+text: "Shell program to calculate power without predefined function",
+code: `#!/bin/bash
+echo "Enter Base and Exponent:"
+read base exp
+res=1
+for ((i=1; i<=exp; i++))
+do
+    res=$((res * base))
+done
+echo "$base ^ $exp = $res"`
+},
+{
+title: "23. Pascal Triangle",
+text: "Shell program to print Pascal triangle of input term",
+code: `#!/bin/bash
+echo "Enter number of rows:"
+read rows
+for ((i=0; i<rows; i++))
+do
+    val=1
+    for ((s=i; s<rows; s++)); do echo -n " "; done
+    for ((j=0; j<=i; j++))
+    do
+        echo -n "$val "
+        val=$((val * (i - j) / (j + 1)))
+    done
+    echo ""
+done`
+},
+{
+title: "24. Fibonacci Series",
+text: "Shell program to print Fibonacci series of input term",
+code: `#!/bin/bash
+echo "Enter term count:"
+read n
+a=0
+b=1
+echo "Fibonacci Series:"
+for ((i=0; i<n; i++))
+do
+    echo -n "$a "
+    fn=$((a + b))
+    a=$b
+    b=$fn
+done
+echo ""`
+},
+{
+title: "25. Leap Year Check",
+text: "Shell program to check if input year is a leap year",
+code: `#!/bin/bash
+echo "Enter year:"
+read y
+if (( (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0) )); then
+    echo "$y is a Leap Year"
+else
+    echo "$y is not a Leap Year"
+fi`
+},
+{
+title: "26. Longest Element in Array",
+text: "Shell program to print the longest element in an array",
+code: `#!/bin/bash
+arr=("Apple" "Banana" "Watermelon" "Kiwi")
+max_len=0
+longest=""
+for item in "\${arr[@]}"; do
+    len=\${#item}
+    if (( len > max_len )); then
+        max_len=$len
+        longest=$item
+    fi
+done
+echo "Longest element: $longest (Length: $max_len)"`
+},
+{
+title: "27. Total Marks and Average (5 Subjects)",
+text: "Shell program to print total and average of 5 subjects",
+code: `#!/bin/bash
+echo "Enter marks for 5 subjects:"
+read m1 m2 m3 m4 m5
+total=$((m1 + m2 + m3 + m4 + m5))
+avg=$((total / 5))
+echo "Total: $total"
+echo "Average: $avg"`
+},
+{
+title: "28. Reverse Pascal Triangle",
+text: "Shell program to print reverse Pascal triangle",
+code: `#!/bin/bash
+echo "Enter number of rows:"
+read rows
+for ((i=rows-1; i>=0; i--))
+do
+    val=1
+    for ((s=i; s<rows; s++)); do echo -n " "; done
+    for ((j=0; j<=i; j++))
+    do
+        echo -n "$val "
+        val=$((val * (i - j) / (j + 1)))
+    done
+    echo ""
+done`
+},
+{
+title: "29-33. Array Operations (Combined)",
+text: "Shell program for array input, sum, reverse, and copy operations",
+code: `#!/bin/bash
+# Takes input, calculates sum, reverses, and copies array
+echo "Enter how many elements (e.g., 4 or 8):"
+read n
+echo "Enter $n numbers:"
+declare -a arr
+for ((i=0; i<n; i++)); do
+    read arr[$i]
+done
+
+# Sum of array elements
+sum=0
+for i in "\${arr[@]}"; do
+    sum=$((sum + i))
+done
+echo "Sum of array: $sum"
+
+# Copy array
+copy_arr=("\${arr[@]}")
+echo "Array copied successfully."
+
+# Print reversed array
+echo "Reversed Array:"
+for ((i=n-1; i>=0; i--)); do
+    echo -n "\${copy_arr[$i]} "
+done
+echo ""`
+},
+{
+title: "30. Sum of Array Elements (4 inputs)",
+text: "Shell program to take 4 inputs and print sum",
+code: `#!/bin/bash
+echo "Enter 4 numbers:"
+read a b c d
+sum=$((a + b + c + d))
+echo "Sum: $sum"`
+},
+{
+title: "31. Sum of Input Array",
+text: "Shell program to print sum of array inputs",
+code: `#!/bin/bash
+echo "Enter number of elements:"
+read n
+sum=0
+echo "Enter $n numbers:"
+for ((i=0; i<n; i++)); do
+    read num
+    sum=$((sum + num))
+done
+echo "Sum: $sum"`
+},
+{
+title: "32. Reverse Array Elements",
+text: "Shell program to reverse elements of an array",
+code: `#!/bin/bash
+echo "Enter number of elements:"
+read n
+declare -a arr
+echo "Enter $n numbers:"
+for ((i=0; i<n; i++)); do
+    read arr[$i]
+done
+echo "Reversed Array:"
+for ((i=n-1; i>=0; i--)); do
+    echo -n "\${arr[$i]} "
+done
+echo ""`
+},
+{
+title: "33. Copy Array to Another",
+text: "Shell program to copy an array into another array",
+code: `#!/bin/bash
+echo "Enter number of elements:"
+read n
+declare -a arr1
+declare -a arr2
+echo "Enter $n numbers:"
+for ((i=0; i<n; i++)); do
+    read arr1[$i]
+done
+# Copy array
+arr2=("\${arr1[@]}")
+echo "Array copied successfully!"
+echo "Original: \${arr1[@]}"
+echo "Copy: \${arr2[@]}"`
+},
+{
+title: "34. FCFS Scheduling (C++)",
+text: "C++ program to implement FCFS (First Come First Serve) scheduling",
+code: `#include<iostream>
+using namespace std;
+int main() {
+    int n, bt[20], wt[20], tat[20], avwt=0, avtat=0, i, j;
+    cout << "Enter total number of processes: ";
+    cin >> n;
+    cout << "Enter Burst Time for each process:\\n";
+    for(i=0; i<n; i++) {
+        cout << "P[" << i+1 << "]: ";
+        cin >> bt[i];
+    }
+    wt[0] = 0;
+    for(i=1; i<n; i++) {
+        wt[i] = 0;
+        for(j=0; j<i; j++) wt[i] += bt[j];
+    }
+    cout << "\\nProcess\\tBurst Time\\tWaiting Time\\tTurnaround Time";
+    for(i=0; i<n; i++) {
+        tat[i] = bt[i] + wt[i];
+        avwt += wt[i];
+        avtat += tat[i];
+        cout << "\\nP[" << i+1 << "]\\t" << bt[i] << "\\t\\t" << wt[i] << "\\t\\t" << tat[i];
+    }
+    cout << "\\n\\nAverage Waiting Time: " << avwt/n;
+    cout << "\\nAverage Turnaround Time: " << avtat/n << endl;
+    return 0;
+}`
+},
+{
+title: "35. Priority Scheduling (C++)",
+text: "C++ program to implement Priority Scheduling",
+code: `#include<iostream>
+#include<algorithm>
+using namespace std;
+struct Process { 
+    int pid, bt, priority, wt, tat; 
+};
+bool compare(Process a, Process b) { 
+    return a.priority > b.priority;
+}
+int main() {
+    int n;
+    cout << "Enter number of processes: "; 
+    cin >> n;
+    Process p[n];
+    for(int i=0; i<n; i++) {
+        p[i].pid = i+1;
+        cout << "Enter BT and Priority for P" << i+1 << ": ";
+        cin >> p[i].bt >> p[i].priority;
+    }
+    sort(p, p+n, compare);
+    p[0].wt = 0;
+    p[0].tat = p[0].bt;
+    for(int i=1; i<n; i++) {
+        p[i].wt = p[i-1].wt + p[i-1].bt;
+        p[i].tat = p[i].wt + p[i].bt;
+    }
+    cout << "Proc\\tPri\\tBT\\tWT\\tTAT\\n";
+    for(int i=0; i<n; i++)
+        cout << p[i].pid << "\\t" << p[i].priority << "\\t" 
+             << p[i].bt << "\\t" << p[i].wt << "\\t" << p[i].tat << endl;
+    return 0;
+}`
+},
+{
+title: "36. Multilevel Queue Scheduling (C++)",
+text: "C++ program to implement Multilevel Queue Scheduling",
+code: `#include<iostream>
+using namespace std;
+int main() {
+    int p1[10], p2[10], n1, n2, i;
+    cout << "Enter number of System Processes (Queue 1 - High Priority): "; 
+    cin >> n1;
+    for(i=0;i<n1;i++) { 
+        cout << "P" << i+1 << " Burst Time: "; 
+        cin >> p1[i]; 
+    }
+    cout << "Enter number of User Processes (Queue 2 - Low Priority): "; 
+    cin >> n2;
+    for(i=0;i<n2;i++) { 
+        cout << "P" << i+1 << " Burst Time: "; 
+        cin >> p2[i]; 
+    }
+    cout << "\\nProcessing Queue 1 (System) first...\\n";
+    for(i=0;i<n1;i++) 
+        cout << "Process System P" << i+1 << " executed (BT: " << p1[i] << ")\\n";
+    cout << "\\nProcessing Queue 2 (User)...\\n";
+    for(i=0;i<n2;i++) 
+        cout << "Process User P" << i+1 << " executed (BT: " << p2[i] << ")\\n";
+    return 0;
+}`
+},
+{
+title: "37. Multithread with Global/Static Variables (C)",
+text: "C program to show multithread with global and static variables",
+code: `#include <stdio.h>
+#include <pthread.h>
+
+int global_var = 0;
+
+void *myThread(void *vargp) {
+    static int static_var = 0;
+    int *id = (int *)vargp;
+    static_var++;
+    global_var++;
+    printf("Thread %d: Static: %d, Global: %d\\n", *id, static_var, global_var);
+    return NULL;
+}
+
+int main() {
+    pthread_t tid1, tid2, tid3;
+    int i1=1, i2=2, i3=3;
+    pthread_create(&tid1, NULL, myThread, &i1);
+    pthread_create(&tid2, NULL, myThread, &i2);
+    pthread_create(&tid3, NULL, myThread, &i3);
+    pthread_join(tid1, NULL);
+    pthread_join(tid2, NULL);
+    pthread_join(tid3, NULL);
+    return 0;
+}
+// Compile: gcc -pthread program.c -o program`
+},
+{
+title: "38. FIFO Page Replacement (C)",
+text: "C program to implement FIFO Page Replacement",
+code: `#include<stdio.h>
+int main() {
+    int i, j, k, f, pf=0, count=0, rs[25], m[10], n;
+    printf("\\n Enter the length of reference string: "); 
+    scanf("%d", &n);
+    printf("\\n Enter the reference string: ");
+    for(i=0; i<n; i++) 
+        scanf("%d", &rs[i]);
+    printf("\\n Enter no. of frames: "); 
+    scanf("%d", &f);
+    for(i=0; i<f; i++) 
+        m[i] = -1;
+    printf("\\n The Page Replacement Process is: \\n");
+    for(i=0; i<n; i++) {
+        for(k=0; k<f; k++) {
+            if(m[k] == rs[i]) 
+                break;
+        }
+        if(k == f) {
+            m[count++] = rs[i];
+            pf++;
+            count %= f;
+        }
+        for(j=0; j<f; j++) 
+            printf("\\t%d", m[j]);
+        if(k==f) 
+            printf("\\tPF No. %d", pf);
+        printf("\\n");
+    }
+    printf("\\n Total Page Faults: %d\\n", pf);
+    return 0;
+}`
+},
+{
+title: "39. Round Robin Scheduling (C++)",
+text: "C++ program to implement Round Robin Scheduling",
+code: `#include<iostream>
+using namespace std;
+int main() {
+    int i, n, time=0, x, time_quantum;
+    int wt=0, tat=0, at[10], bt[10], temp[10];
+    cout << "Enter total processes: "; 
+    cin >> n;
+    x = n;
+    for(i=0; i<n; i++) {
+        cout << "Enter Arrival Time and Burst Time for P" << i+1 << ": ";
+        cin >> at[i] >> bt[i];
+        temp[i] = bt[i];
+    }
+    cout << "Enter Time Quantum: "; 
+    cin >> time_quantum;
+    cout << "\\nPID\\tBurst\\tTAT\\tWT\\n";
+    for(time=0, i=0; x!=0;) {
+        if(temp[i] <= time_quantum && temp[i] > 0) {
+            time += temp[i];
+            temp[i] = 0;
+            x--;
+            cout << i+1 << "\\t" << bt[i] << "\\t" << time-at[i] 
+                 << "\\t" << time-at[i]-bt[i] << endl;
+            wt += time - at[i] - bt[i];
+            tat += time - at[i];
+        } else if(temp[i] > 0) {
+            temp[i] -= time_quantum;
+            time += time_quantum;
+        }
+        if(i == n-1) 
+            i = 0;
+        else if(at[i+1] <= time) 
+            i++;
+        else 
+            i = 0;
+    }
+    return 0;
+}`
+},
+{
+title: "40. Shortest Job First (SJF) (C)",
+text: "C program to implement Shortest Job First Algorithm",
+code: `#include<stdio.h>
+int main() {
+    int bt[20], p[20], wt[20], tat[20], i, j, n, total=0, pos, temp;
+    printf("Enter number of processes: "); 
+    scanf("%d", &n);
+    printf("Enter Burst Time:\\n");
+    for(i=0; i<n; i++) {
+        printf("p%d: ", i+1); 
+        scanf("%d", &bt[i]);
+        p[i] = i+1;
+    }
+    for(i=0; i<n; i++) {
+        pos=i;
+        for(j=i+1; j<n; j++) {
+            if(bt[j] < bt[pos]) 
+                pos=j;
+        }
+        temp=bt[i]; 
+        bt[i]=bt[pos]; 
+        bt[pos]=temp;
+        temp=p[i]; 
+        p[i]=p[pos]; 
+        p[pos]=temp;
+    }
+    wt[0]=0;
+    for(i=1; i<n; i++) {
+        wt[i]=0;
+        for(j=0; j<i; j++) 
+            wt[i] += bt[j];
+        total += wt[i];
+    }
+    printf("\\nProcess\\t\\tBurst Time\\tWaiting Time\\tTurnaround Time");
+    for(i=0; i<n; i++) {
+        tat[i] = bt[i] + wt[i];
+        printf("\\np%d\\t\\t%d\\t\\t%d\\t\\t%d", p[i], bt[i], wt[i], tat[i]);
+    }
+    printf("\\n\\nAverage Waiting Time=%f\\n", (float)total/n);
+    return 0;
+}`
+}
+];
+
+let currentIndex = 0;
+let filteredQuestions = [...questions];
+
+function renderQuestion() {
+    const q = filteredQuestions[currentIndex];
+    document.getElementById('qTitle').innerText = q.title;
+    document.getElementById('qText').innerText = q.text;
+    document.getElementById('counter').innerText = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
+    
+    const contentArea = document.getElementById('contentArea');
+    
+    if (q.isInstruction) {
+        contentArea.innerHTML = q.content;
+    } else {
+        contentArea.innerHTML = `
+            <div class="code-box">
+                <button class="copy-btn" onclick="copyCode()">📋 Copy Code</button>
+                <pre><code id="codeBlock">${escapeHtml(q.code)}</code></pre>
+            </div>
+        `;
+    }
+    
+    document.getElementById('prevBtn').disabled = currentIndex === 0;
+    document.getElementById('nextBtn').disabled = currentIndex === filteredQuestions.length - 1;
+}
+
+function escapeHtml(text) {
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
+}
+
+function changeSlide(direction) {
+    currentIndex += direction;
+    if (currentIndex < 0) currentIndex = 0;
+    if (currentIndex >= filteredQuestions.length) currentIndex = filteredQuestions.length - 1;
+    renderQuestion();
+}
+
+function copyCode() {
+    const codeBlock = document.getElementById('codeBlock');
+    if (!codeBlock) return;
+    
+    const code = codeBlock.innerText;
+    navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = "✅ Copied!";
+        btn.style.backgroundColor = "#50fa7b";
+        btn.style.color = "#282a36";
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.style.backgroundColor = "rgba(255,255,255,0.1)";
+            btn.style.color = "white";
+        }, 2000);
+    }).catch(err => {
+        alert('Failed to copy code. Please select and copy manually.');
+    });
+}
+
+function searchQuestions() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    
+    if (searchTerm === '') {
+        filteredQuestions = [...questions];
+    } else {
+        filteredQuestions = questions.filter(q => 
+            q.title.toLowerCase().includes(searchTerm) || 
+            q.text.toLowerCase().includes(searchTerm) ||
+            (q.code && q.code.toLowerCase().includes(searchTerm))
+        );
+    }
+    
+    currentIndex = 0;
+    if (filteredQuestions.length > 0) {
+        renderQuestion();
+    } else {
+        document.getElementById('qTitle').innerText = "No Results Found";
+        document.getElementById('qText').innerText = "Try a different search term";
+        document.getElementById('contentArea').innerHTML = "";
+    }
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+    if (e.key === 'ArrowRight') changeSlide(1);
+});
+
+// Initialize
+renderQuestion();
+
+</script>
+</body>
+</html>
